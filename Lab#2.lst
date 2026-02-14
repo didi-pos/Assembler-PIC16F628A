@@ -1,0 +1,177 @@
+MPASM  5.50                         LAB#2.ASM   5-2-2025  14:08:57         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001                 list p=16f628a
+2007   3F18           00002                 __config(0x3f18)
+                      00003                 org 0h
+0000   3020           00004                 movlw 20h
+0001   0083           00005                 movwf 03h
+0002   3030           00006                 movlw 30h
+0003   0085           00007                 movwf 05h
+0004   3000           00008                 movlw 0h
+0005   0086           00009                 movwf 06h
+0006   0083           00010                 movwf 03h
+0007   3007           00011                 movlw 07h
+0008   009F           00012                 movwf 1fh
+                      00013                 
+0009   0805           00014 vini:   movf 05h,0
+000A   00A0           00015                 movwf 20h
+000B   3000           00016                 movlw 0h
+000C   0620           00017                 xorwf 20h,0
+000D   1903           00018                 btfsc 03h,02
+000E   2???           00019                 goto punto1
+000F   2???           00020                 goto vini
+                      00021                 
+0010   0724           00022 num:    addwf 24h,0
+0011   0082           00023                 movwf 02h
+0012   347E           00024                 retlw 7eh
+0013   3481           00025             retlw 81h
+0014   3481           00026             retlw 81h
+0015   3481           00027             retlw 81h
+0016   347E           00028             retlw 7eh
+0017   3400           00029             retlw 00h
+0018   3482           00030             retlw 82h
+0019   34FF           00031             retlw 0ffh
+001A   3480           00032             retlw 80h
+001B   3400           00033             retlw 00h
+001C   34E2           00034             retlw 0e2h
+001D   3491           00035             retlw 91h
+001E   3491           00036             retlw 91h
+001F   3491           00037             retlw 91h
+0020   348E           00038             retlw 8eh
+0021   3442           00039             retlw 42h
+0022   3481           00040             retlw 81h
+0023   3489           00041             retlw 89h
+0024   3489           00042             retlw 89h
+0025   3476           00043             retlw 76h
+0026   341C           00044             retlw 1ch
+0027   3412           00045             retlw 12h
+0028   3411           00046             retlw 11h
+0029   34FF           00047             retlw 0ffh
+002A   3410           00048             retlw 10h
+002B   344F           00049             retlw 4fh
+002C   3489           00050             retlw 89h
+002D   3489           00051             retlw 89h
+002E   3489           00052             retlw 89h
+002F   3471           00053             retlw 71h
+MPASM  5.50                         LAB#2.ASM   5-2-2025  14:08:57         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0030   347E           00054             retlw 7eh
+0031   3489           00055             retlw 89h
+0032   3489           00056             retlw 89h
+0033   3489           00057             retlw 89h
+0034   3472           00058             retlw 72h
+0035   3401           00059             retlw 01h
+0036   3401           00060             retlw 01h
+0037   34F1           00061             retlw 0f1h
+0038   3409           00062             retlw 09h
+0039   3407           00063             retlw 07h
+003A   3476           00064             retlw 76h
+003B   3489           00065             retlw 89h
+003C   3489           00066             retlw 89h
+003D   3489           00067             retlw 89h
+003E   3476           00068             retlw 76h
+003F   344E           00069             retlw 4eh
+0040   3491           00070             retlw 91h
+0041   3491           00071             retlw 91h
+0042   3491           00072             retlw 91h
+0043   347E           00073             retlw 7eh 
+                      00074             
+0044   3002           00075 delay:  movlw .2
+0045   00A4           00076                 movwf 24h
+0046   30FA           00077 etiq6:  movlw .250
+0047   00A5           00078                 movwf 25h
+0048   30FA           00079 etiq5:  movlw .250
+0049   00A6           00080                 movwf 26h
+004A   03A6           00081 etiq4:  decf 26h,1
+004B   1D03           00082                 btfss 03h,02
+004C   2???           00083                 goto etiq4
+004D   03A5           00084                 decf 25h,1
+004E   1D03           00085                 btfss 03h,02
+004F   2???           00086                 goto etiq5
+0050   03A4           00087                 decf 24h,1
+0051   1D03           00088                 btfss 03h,02
+0052   2???           00089                 goto etiq6
+0053   0008           00090                 return
+                      00091         
+0054   3004           00092 punto1: movlw 04h
+0055   00A1           00093                 movwf 21h
+0056   3000           00094                 movlw .0
+0057   00A2           00095                 movwf 22h
+0058   00A3           00096                 movwf 23h
+0059   00A4           00097                 movwf 24h
+005A   0AA2           00098 etiq1:  incf 22h,1
+005B   3005           00099                 movlw .5
+005C   07A4           00100                 addwf 24h,1
+005D   2???           00101                 call colum
+005E   300A           00102                 movlw .10
+005F   0622           00103                 xorwf 22h,0
+0060   1D03           00104                 btfss 03h,02
+0061   2???           00105                 goto etiq1
+0062   03A2           00106 etiq2:  decf 22h,1
+MPASM  5.50                         LAB#2.ASM   5-2-2025  14:08:57         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0063   3005           00107                 movlw .5
+0064   02A3           00108                 subwf 23h,1
+0065   02A3           00109                 subwf 23h,1
+0066   02A4           00110                 subwf 24h,1
+0067   2???           00111                 call colum
+0068   0822           00112                 movf 22h,0
+0069   1D03           00113                 btfss 03h,02
+006A   2???           00114                 goto etiq2
+006B   2???           00115                 goto vini
+                      00116                 
+006C   0AA3           00117 colum:  incf 23h,1
+006D   2???           00118                 call num
+006E   00A5           00119                 movwf 25h
+006F   300F           00120                 movlw 0fh
+0070   0525           00121                 andwf 25h,0
+0071   0085           00122                 movwf 05h
+0072   0DA1           00123                 rlf 21h,1
+0073   0EA5           00124                 swapf 25h,1
+0074   3007           00125                 movlw 07h
+0075   0525           00126                 andwf 25h,0
+0076   0421           00127                 iorwf 21h,0
+0077   0086           00128                 movwf 06h
+0078   2???           00129                 call delay
+0079   0824           00130                 movf 24h,0
+007A   0623           00131                 xorwf 23h,0
+007B   1D03           00132                 btfss 03h,02
+007C   2???           00133                 goto colum
+007D   0008           00134                 return
+3F18                  00135                 end
+MPASM  5.50                         LAB#2.ASM   5-2-2025  14:08:57         PAGE  4
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+__16F628A                         00000001
+__DEBUG                           1
+colum                             0000006C
+delay                             00000044
+etiq1                             0000005A
+etiq2                             00000062
+etiq4                             0000004A
+etiq5                             00000048
+etiq6                             00000046
+num                               00000010
+punto1                            00000054
+vini                              00000009
+
+Errors   :     0
+Warnings :     0 reported,     0 suppressed
+Messages :     0 reported,     0 suppressed
+
+
